@@ -1,0 +1,24 @@
+Author: 3DS Instant Translate
+
+Version:
+    Major: 1
+    Minor: 0
+    Revision: 0
+
+Targets: # Empty = load for any game when placed at sd:/luma/plugins/default.3gx
+
+Title: 3DS Instant Translate
+
+Summary: Instant in-game Japanese to English translator overlay
+
+Description: |
+  Captures the active 3DS game screen on a button press (or auto-detect mode),
+  sends a compact JPEG over Wi-Fi to your cloud relay or Gemini API, and draws
+  the English translation directly over the game. Works on both Old and New
+  Nintendo 3DS XL with Luma3DS v13.2+.
+
+Compatibility: Any
+
+MemorySize: 5MiB
+
+UsePrivateMemory: true

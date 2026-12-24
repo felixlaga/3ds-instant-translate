@@ -1,0 +1,16 @@
+# One-click Render Blueprint (https://render.com)
+services:
+  - type: web
+    name: 3ds-instant-translate-relay
+    runtime: docker
+    rootDir: relay
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PROVIDER
+        value: auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AUTH_TOKEN
+        generateValue: true

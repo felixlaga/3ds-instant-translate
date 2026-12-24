@@ -1,0 +1,28 @@
+# Deploy from the relay/ directory:
+#   fly launch --copy-config --no-deploy
+#   fly secrets set GEMINI_API_KEY="AIza..." AUTH_TOKEN="choose-a-secret"
+#   fly deploy
+
+app = "3ds-instant-translate-relay"
+primary_region = "nrt"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  PROVIDER = "auto"
+
+[http_service]
+  internal_port = 8080
+  # Keep force_https = false so BOTH http:// (fastest on Old 3DS) and https:// work!
+  force_https = false
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

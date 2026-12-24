@@ -1,0 +1,69 @@
+name: Build 3DS Plugin (.3gx) & Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Host C++ & Cloud Relay Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build and run C++ plugin core tests
+        run: make -C tests CXX=g++ run
+      - name: Run Cloud Relay & E2E tests
+        run: node --test tests/test_relay.mjs
+
+  build-3gx:
+    name: Compile 3DSTranslate.3gx (Nintendo 3DS)
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install libctrpf, 3ds-mbedtls, and 3gxtool
+        run: |
+          CONF=/opt/devkitpro/pacman/etc/pacman.conf
+          [ -f "$CONF" ] || CONF=/etc/pacman.conf
+          cat >> "$CONF" <<'EOF'
+
+          [thepixellizeross-lib]
+          Server = https://thepixellizeross.gitlab.io/packages/any
+          SigLevel = Optional
+
+          [thepixellizeross-linux]
+          Server = https://thepixellizeross.gitlab.io/packages/x86_64/linux
+          SigLevel = Optional
+          EOF
+          dkp-pacman -Sy --noconfirm 3ds-mbedtls libctrpf 3gxtool
+          ls -la /opt/devkitpro/libctrpf/lib /opt/devkitpro/portlibs/3ds/lib/libmbedtls* || true
+          which 3gxtool || ls -la /opt/devkitpro/tools/bin/3gxtool
+
+      - name: Compile 3DSTranslate.3gx
+        run: |
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITARM=/opt/devkitpro/devkitARM
+          export PATH="/opt/devkitpro/tools/bin:/opt/devkitpro/devkitARM/bin:$PATH"
+          make -C plugin clean all
+          ls -lh plugin/3DSTranslate.3gx
+
+      - name: Package ready-to-copy SD Card ZIP
+        run: |
+          apt-get update -qq && apt-get install -y -qq zip
+          chmod +x scripts/package-sd.sh
+          ./scripts/package-sd.sh
+
+      - name: Upload 3DS SD Card Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3DS-Instant-Translate-SD
+          path: |
+            dist/3DS-Instant-Translate-SD.zip
+            plugin/3DSTranslate.3gx

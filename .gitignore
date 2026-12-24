@@ -1,0 +1,22 @@
+# Build outputs
+plugin/Build/
+plugin/*.elf
+plugin/*.3gx
+dist/
+
+# Host test binaries & outputs
+tests/test_plugin_core
+tests/test_3ds_frame.jpg
+tests/test_decoded.bmp
+
+# Node / Wrangler
+node_modules/
+.wrangler/
+.dev.vars
+
+# Secrets / local config
+.env
+.env.*
+
+# OS files
+.DS_Store

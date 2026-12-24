@@ -1,0 +1,14 @@
+name = "3ds-instant-translate-relay"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+# "auto" selects Gemini if GEMINI_API_KEY is set, else OpenAI, else Claude, else free OCR.space+MyMemory.
+PROVIDER = "auto"
+GEMINI_MODEL = "gemini-2.5-flash"
+OPENAI_MODEL = "gpt-4.1-mini"
+CLAUDE_MODEL = "claude-haiku-4-5"
+
+# Set secrets via Wrangler CLI (never commit API keys to git!):
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put AUTH_TOKEN

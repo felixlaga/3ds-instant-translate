@@ -1,0 +1,55 @@
+# ==============================================================================
+# 3DS Instant Translate — Configuration File
+# ==============================================================================
+# Copy this file to your Nintendo 3DS SD card at:
+#   SD:/3ds/3ds-translate/config.txt
+#
+# You can also edit all settings directly on your 3DS touchscreen inside any
+# game by pressing Select (or L+R+Start) -> Settings!
+# ==============================================================================
+
+# Choose how your 3DS translates screenshots over Wi-Fi (no Mac/PC required):
+#   relay         = Use your deployed Cloud Relay (Cloudflare Worker / Docker)
+#   gemini_direct = Talk straight from 3DS to Google Gemini API (no server needed)
+mode=relay
+
+# --- Option 1: Cloud Relay Mode (mode=relay) ---
+# Paste the URL of your deployed Cloudflare Worker, Fly.io, Render, or Docker relay:
+relay_url=https://YOUR-WORKER.workers.dev/translate
+
+# Optional shared secret token (must match AUTH_TOKEN on your relay if enabled):
+auth_token=
+
+# --- Option 2: Direct Gemini Mode (mode=gemini_direct) ---
+# Get a free API key at https://aistudio.google.com/apikey and paste it here:
+api_key=
+gemini_model=gemini-2.5-flash
+
+# --- General Settings ---
+target_lang=en
+
+# Default overlay layout (press Y while viewing translation to cycle anytime):
+#   0 = In-Place Boxes (draws English boxes directly over Japanese text)
+#   1 = Bottom Subtitle Card (keeps top game screen unobstructed)
+#   2 = Full-Screen Reader (best for long RPG dialogues)
+layout=0
+
+# Hotkeys (default combos work on BOTH Old Nintendo 3DS XL and New 3DS XL!)
+# Supported keys: L, R, ZL, ZR, A, B, X, Y, Select, Start, Up, Down, Left, Right
+hotkey_top=L+R+Y
+hotkey_bottom=L+R+X
+hotkey_both=L+R+A
+hotkey_menu=L+R+Start
+
+# Auto-Translate Mode (0 = off, 1 = auto-detect new dialogue boxes on top screen)
+auto_translate=0
+auto_interval_ms=2500
+
+# JPEG compression quality (40..95; 78 is crisp for small Japanese kanji at ~15-30 KB)
+jpeg_quality=78
+
+# Set to 1 only if using a self-hosted HTTPS server with a self-signed certificate
+tls_insecure=0
+
+# Network timeout in milliseconds
+timeout_ms=15000
